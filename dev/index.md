@@ -125,8 +125,7 @@ process to start up.
 
 For very large R objects, the serialization cost can dominate startup
 time. The [mori](https://shikokuchuo.net/mori/) package provides a way
-around this:
-[`mori::share()`](https://shikokuchuo.net/mori/reference/share.html)
+around this: [`mori::share()`](https://rdrr.io/pkg/mori/man/share.html)
 places an object in OS shared memory and returns a lightweight handle.
 When callr serializes that handle, only a few bytes are transferred —
 the child process maps the same shared memory region directly, with no
@@ -140,10 +139,10 @@ system.time(print(mean(big_data)))
 ```
 
 ``` R
-#> [1] -6.06817e-05
+#> [1] -1.723652e-05
 
 #>    user  system elapsed 
-#>   0.487   0.000   0.488
+#>   0.431   0.000   0.432
 ```
 
 ``` r
@@ -154,10 +153,10 @@ system.time(
 ```
 
 ``` R
-#> [1] -6.06817e-05
+#> [1] -1.723652e-05
 
 #>    user  system elapsed 
-#>   2.061   0.813   2.559
+#>   2.138   0.936   2.741
 ```
 
 ``` r
@@ -168,10 +167,10 @@ system.time(
 ```
 
 ``` R
-#> [1] -6.06817e-05
+#> [1] -1.723652e-05
 
 #>    user  system elapsed 
-#>   0.686   0.365   0.738
+#>   0.909   0.138   0.713
 ```
 
 With `r_session`, the same shared object can be passed to multiple calls
@@ -185,7 +184,7 @@ system.time(mean(big_data))
 
 ``` R
 #>    user  system elapsed 
-#>   0.491   0.000   0.492
+#>   0.437   0.000   0.437
 ```
 
 ``` r
@@ -195,7 +194,7 @@ system.time(sd(big_data))
 
 ``` R
 #>    user  system elapsed 
-#>   0.760   0.000   0.759
+#>   0.703   0.000   0.703
 ```
 
 ``` r
@@ -204,10 +203,10 @@ system.time(print(rs$run(function(x) mean(x), args = list(shared_data))))
 ```
 
 ``` R
-#> [1] -6.06817e-05
+#> [1] -1.723652e-05
 
 #>    user  system elapsed 
-#>   0.003   0.000   0.549
+#>   0.002   0.000   0.497
 ```
 
 ``` r
@@ -216,10 +215,10 @@ system.time(print(rs$run(function(x) sd(x), args = list(shared_data))))
 ```
 
 ``` R
-#> [1] 1.000061
+#> [1] 0.9999707
 
 #>    user  system elapsed 
-#>   0.003   0.000   0.909
+#>   0.001   0.001   1.202
 ```
 
 ### Using packages
@@ -329,7 +328,7 @@ rp
 ```
 
 
-    #> PROCESS 'R', running, pid 8017.
+    #> PROCESS 'R', running, pid 9527.
 
 This is a list of all `r_process` methods:
 
@@ -444,7 +443,7 @@ rs
 ```
 
 
-    #> R SESSION, alive, idle, pid 8068.
+    #> R SESSION, alive, idle, pid 9579.
 
 `r_session$run()` is a synchronous call, that works similarly to
 [`r()`](https://callr.r-lib.org/dev/reference/r.md), but uses the
@@ -467,8 +466,8 @@ rs$run(function() runif(10))
 ```
 
 
-    #>  [1] 0.521222272 0.497949264 0.881381511 0.406096637 0.473393445 0.002834655
-    #>  [7] 0.165666695 0.859435131 0.232781258 0.521573181
+    #>  [1] 0.21130991 0.56344535 0.51018124 0.04140705 0.47375254 0.86838888
+    #>  [7] 0.96949282 0.24023115 0.54211440 0.93132752
 
 ``` r
 
@@ -477,7 +476,7 @@ rs
 ```
 
 
-    #> R SESSION, alive, busy, pid 8077.
+    #> R SESSION, alive, busy, pid 9588.
 
 ``` r
 
@@ -497,11 +496,11 @@ rs$read()
     #> [1] 200
     #>
     #> $message
-    #> [1] "done callr-rs-result-1eb2244166f6"
+    #> [1] "done callr-rs-result-24931bc268d8"
     #>
     #> $result
-    #>  [1] -1.6616408 -0.3691263 -0.9826560 -0.2851546  0.9515181  0.3223542
-    #>  [7] -0.1430205 -0.8214411  1.6635980  0.7589855
+    #>  [1] -0.3062592  0.8386710 -0.3993367 -0.6368779 -1.5216508  0.4598354
+    #>  [7]  0.1800211  1.1106103  1.0461995  1.6052854
     #>
     #> $stdout
     #> [1] ""
@@ -531,7 +530,7 @@ callr::rcmd("config", "CC")
     #> [1] 0
     #>
     #> $stdout
-    #> [1] "gcc -std=gnu2x\n"
+    #> [1] "gcc\n"
     #>
     #> $stderr
     #> [1] ""
@@ -540,7 +539,7 @@ callr::rcmd("config", "CC")
     #> [1] FALSE
     #>
     #> $command
-    #> [1] "/opt/R/4.6.0/lib/R/bin/R" "CMD"
+    #> [1] "/opt/R/4.6.2/lib/R/bin/R" "CMD"
     #> [3] "config"                   "CC"
     #>
 

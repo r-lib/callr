@@ -143,7 +143,7 @@ out$traces[[1]]$instrumentation_scope$name
 out$traces[[1]]$status
 ```
 
-    #> [1] "ok"
+    #> [1] "unset"
 
 For an `r_session`, you get one span per lifecycle event, all parented
 to the top-level
@@ -165,12 +165,12 @@ data.frame(
 ```
 
     #>                          name           parent
-    #> 1              r_session$read da9de3aaa4cd6ba6
-    #> 2 r_session$initialize() wait da9de3aaa4cd6ba6
-    #> 3              r_session$call da9de3aaa4cd6ba6
-    #> 4              r_session$read da9de3aaa4cd6ba6
+    #> 1              r_session$read 5cff2248cb038bca
+    #> 2 r_session$initialize() wait 5cff2248cb038bca
+    #> 3              r_session$call 5cff2248cb038bca
+    #> 4              r_session$read 5cff2248cb038bca
     #> 5            callr::r_session 0000000000000000
-    #> 6             r_session$close da9de3aaa4cd6ba6
+    #> 6             r_session$close 5cff2248cb038bca
 
 A subprocess error is recorded as an `exception` event:
 
@@ -195,7 +195,7 @@ out <- otelsdk::with_otel_record({
 out$value
 ```
 
-    #> [1] "00-40fe44d8c6c6e2229bc28c505f5f83a6-1c857acb8e73b934-01"
+    #> [1] "00-0ec9d7d88d8266f215306a6fabeed936-37ae2c2d8624a3fe-03"
 
 ``` r
 
@@ -206,7 +206,7 @@ sprintf(
 )
 ```
 
-    #> [1] "00-40fe44d8c6c6e2229bc28c505f5f83a6-1c857acb8e73b934-01"
+    #> [1] "00-0ec9d7d88d8266f215306a6fabeed936-37ae2c2d8624a3fe-01"
 
 The two strings match: the `TRACEPARENT` the subprocess sees encodes the
 trace and span IDs of the parent’s

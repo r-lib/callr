@@ -19,8 +19,8 @@ subprocesses.
 
 ``` r
 default_repos()
-#>                                                          RSPM 
-#> "https://packagemanager.posit.co/cran/__linux__/noble/latest" 
-#>                                                          CRAN 
-#>                                    "https://cran.rstudio.com" 
+#>                                                             RSPM 
+#> "https://packagemanager.posit.co/cran/__linux__/resolute/latest" 
+#>                                                             CRAN 
+#>                                       "https://cran.rstudio.com" 
 ```

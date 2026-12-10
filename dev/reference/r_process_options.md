@@ -38,14 +38,14 @@ r_process_options()
 #> list()
 #> 
 #> $libpath
-#> [1] "/home/runner/work/_temp/Library" "/opt/R/4.6.0/lib/R/site-library"
-#> [3] "/opt/R/4.6.0/lib/R/library"     
+#> [1] "/home/runner/work/_temp/Library" "/opt/R/4.6.2/lib/R/site-library"
+#> [3] "/opt/R/4.6.2/lib/R/library"     
 #> 
 #> $repos
-#>                                                          RSPM 
-#> "https://packagemanager.posit.co/cran/__linux__/noble/latest" 
-#>                                                          CRAN 
-#>                                    "https://cran.rstudio.com" 
+#>                                                             RSPM 
+#> "https://packagemanager.posit.co/cran/__linux__/resolute/latest" 
+#>                                                             CRAN 
+#>                                       "https://cran.rstudio.com" 
 #> 
 #> $stdout
 #> [1] "|"
@@ -79,7 +79,7 @@ r_process_options()
 #>  [2] "    while (\"tools:callr\" %in% search()) {\n"                                                                     
 #>  [3] "        detach(\"tools:callr\")\n"                                                                                 
 #>  [4] "    }\n"                                                                                                           
-#>  [5] "    env <- readRDS(\"/tmp/Rtmp6u3AXQ/callr-env-1e9975495b67\")\n"                                                  
+#>  [5] "    env <- readRDS(\"/tmp/RtmpLIAMoH/callr-env-247639f0cf64\")\n"                                                  
 #>  [6] "    has_otel <- nzchar(Sys.getenv(\"TRACEPARENT\")) && requireNamespace(\"otel\", \n"                              
 #>  [7] "        quietly = TRUE)\n"                                                                                         
 #>  [8] "    assign(envir = env$`__callr_data__`, \"has_otel\", has_otel)\n"                                                

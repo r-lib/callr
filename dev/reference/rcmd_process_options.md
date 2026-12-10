@@ -41,8 +41,8 @@ rcmd_process_options()
 #> character(0)
 #> 
 #> $libpath
-#> [1] "/home/runner/work/_temp/Library" "/opt/R/4.6.0/lib/R/site-library"
-#> [3] "/opt/R/4.6.0/lib/R/library"     
+#> [1] "/home/runner/work/_temp/Library" "/opt/R/4.6.2/lib/R/site-library"
+#> [3] "/opt/R/4.6.2/lib/R/library"     
 #> 
 #> $stdout
 #> [1] "|"
@@ -54,10 +54,10 @@ rcmd_process_options()
 #> [1] TRUE
 #> 
 #> $repos
-#>                                                          RSPM 
-#> "https://packagemanager.posit.co/cran/__linux__/noble/latest" 
-#>                                                          CRAN 
-#>                                    "https://cran.rstudio.com" 
+#>                                                             RSPM 
+#> "https://packagemanager.posit.co/cran/__linux__/resolute/latest" 
+#>                                                             CRAN 
+#>                                       "https://cran.rstudio.com" 
 #> 
 #> $system_profile
 #> [1] FALSE

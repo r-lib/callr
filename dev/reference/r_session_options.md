@@ -79,14 +79,14 @@ r_session_options()
 #> NULL
 #> 
 #> $libpath
-#> [1] "/home/runner/work/_temp/Library" "/opt/R/4.6.0/lib/R/site-library"
-#> [3] "/opt/R/4.6.0/lib/R/library"     
+#> [1] "/home/runner/work/_temp/Library" "/opt/R/4.6.2/lib/R/site-library"
+#> [3] "/opt/R/4.6.2/lib/R/library"     
 #> 
 #> $repos
-#>                                                          RSPM 
-#> "https://packagemanager.posit.co/cran/__linux__/noble/latest" 
-#>                                                          CRAN 
-#>                                    "https://cran.rstudio.com" 
+#>                                                             RSPM 
+#> "https://packagemanager.posit.co/cran/__linux__/resolute/latest" 
+#>                                                             CRAN 
+#>                                       "https://cran.rstudio.com" 
 #> 
 #> $stdout
 #> NULL
