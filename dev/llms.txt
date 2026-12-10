@@ -139,10 +139,10 @@ system.time(print(mean(big_data)))
 ```
 
 ``` R
-#> [1] -1.723652e-05
+#> [1] -3.992462e-06
 
 #>    user  system elapsed 
-#>   0.431   0.000   0.432
+#>   0.239   0.000   0.239
 ```
 
 ``` r
@@ -153,10 +153,10 @@ system.time(
 ```
 
 ``` R
-#> [1] -1.723652e-05
+#> [1] -3.992462e-06
 
 #>    user  system elapsed 
-#>   2.138   0.936   2.741
+#>   2.024   0.690   2.360
 ```
 
 ``` r
@@ -167,10 +167,10 @@ system.time(
 ```
 
 ``` R
-#> [1] -1.723652e-05
+#> [1] -3.992462e-06
 
 #>    user  system elapsed 
-#>   0.909   0.138   0.713
+#>   0.743   0.096   0.496
 ```
 
 With `r_session`, the same shared object can be passed to multiple calls
@@ -184,7 +184,7 @@ system.time(mean(big_data))
 
 ``` R
 #>    user  system elapsed 
-#>   0.437   0.000   0.437
+#>   0.241   0.000   0.241
 ```
 
 ``` r
@@ -194,7 +194,7 @@ system.time(sd(big_data))
 
 ``` R
 #>    user  system elapsed 
-#>   0.703   0.000   0.703
+#>   0.480   0.000   0.481
 ```
 
 ``` r
@@ -203,10 +203,10 @@ system.time(print(rs$run(function(x) mean(x), args = list(shared_data))))
 ```
 
 ``` R
-#> [1] -1.723652e-05
+#> [1] -3.992462e-06
 
 #>    user  system elapsed 
-#>   0.002   0.000   0.497
+#>   0.003   0.000   0.298
 ```
 
 ``` r
@@ -215,10 +215,10 @@ system.time(print(rs$run(function(x) sd(x), args = list(shared_data))))
 ```
 
 ``` R
-#> [1] 0.9999707
+#> [1] 0.9999923
 
 #>    user  system elapsed 
-#>   0.001   0.001   1.202
+#>   0.003   0.000   0.992
 ```
 
 ### Using packages
@@ -328,7 +328,7 @@ rp
 ```
 
 
-    #> PROCESS 'R', running, pid 9527.
+    #> PROCESS 'R', running, pid 8396.
 
 This is a list of all `r_process` methods:
 
@@ -443,7 +443,7 @@ rs
 ```
 
 
-    #> R SESSION, alive, idle, pid 9579.
+    #> R SESSION, alive, idle, pid 8447.
 
 `r_session$run()` is a synchronous call, that works similarly to
 [`r()`](https://callr.r-lib.org/dev/reference/r.md), but uses the
@@ -466,8 +466,8 @@ rs$run(function() runif(10))
 ```
 
 
-    #>  [1] 0.21130991 0.56344535 0.51018124 0.04140705 0.47375254 0.86838888
-    #>  [7] 0.96949282 0.24023115 0.54211440 0.93132752
+    #>  [1] 0.84623978 0.73772144 0.87898436 0.01201535 0.62857840 0.47383886
+    #>  [7] 0.06901561 0.99886796 0.66070674 0.74583024
 
 ``` r
 
@@ -476,7 +476,7 @@ rs
 ```
 
 
-    #> R SESSION, alive, busy, pid 9588.
+    #> R SESSION, alive, busy, pid 8456.
 
 ``` r
 
@@ -496,11 +496,11 @@ rs$read()
     #> [1] 200
     #>
     #> $message
-    #> [1] "done callr-rs-result-24931bc268d8"
+    #> [1] "done callr-rs-result-202d247df12e"
     #>
     #> $result
-    #>  [1] -0.3062592  0.8386710 -0.3993367 -0.6368779 -1.5216508  0.4598354
-    #>  [7]  0.1800211  1.1106103  1.0461995  1.6052854
+    #>  [1] -0.34027123  0.03365062  0.97502501  2.47120495 -1.47641199  1.19342261
+    #>  [7] -0.71736492 -0.71866245 -0.21148832 -0.08208047
     #>
     #> $stdout
     #> [1] ""

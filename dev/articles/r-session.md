@@ -27,7 +27,7 @@ system.time(rs <- r_session$new())
 
 
     #>    user  system elapsed                                                         
-    #>   0.019   0.003   0.190                                                         
+    #>   0.021   0.003   0.194                                                         
 
 ``` r
 
@@ -35,7 +35,7 @@ rs
 ```
 
 
-    #> R SESSION, alive, idle, pid 10911.                                              
+    #> R SESSION, alive, idle, pid 9777.                                               
 
 ``` r
 
@@ -54,7 +54,7 @@ rs
 ```
 
 
-    #> R SESSION, finished, pid 10911.                                                 
+    #> R SESSION, finished, pid 9777.                                                  
 
 Just like
 [`processx::process`](http://processx.r-lib.org/reference/process.md)
@@ -75,7 +75,7 @@ system.time(rs2 <- r_session$new(wait = FALSE))
 
 
     #>    user  system elapsed                                                         
-    #>   0.003   0.003   0.008                                                         
+    #>   0.003   0.003   0.007                                                         
 
 ``` r
 
@@ -83,7 +83,7 @@ rs2
 ```
 
 
-    #> R SESSION, alive, starting, pid 10922.                                          
+    #> R SESSION, alive, starting, pid 9788.                                           
 
 ``` r
 
@@ -241,7 +241,7 @@ Sys.time() - procs$started_at
 
 
     #> Time differences in secs                                                        
-    #> [1] 0.3245511 0.3245511 0.3245511 0.3245511                                     
+    #> [1] 0.3293002 0.3293002 0.3293002 0.3293002                                     
 
 ``` r
 
@@ -309,7 +309,7 @@ procs$session[[1]]$run(function() glue::glue("I am process {Sys.getpid()}."))
 ```
 
 
-    #> I am process 10943.                                                             
+    #> I am process 9808.                                                              
 
 `$run_with_output()` has the output as well:
 
@@ -326,7 +326,7 @@ procs$session[[1]]$run_with_output(function() {
     #> [1] 200                                                                         
     #>                                                                                 
     #> $message                                                                        
-    #> [1] "done callr-rs-result-2a9461cf23d3"                                         
+    #> [1] "done callr-rs-result-26266e8fb1dd"                                         
     #>                                                                                 
     #> $result                                                                         
     #>                    mpg cyl disp  hp drat    wt  qsec vs am gear carb            
@@ -341,7 +341,7 @@ procs$session[[1]]$run_with_output(function() {
     #> [1] ""                                                                          
     #>                                                                                 
     #> $stderr                                                                         
-    #> [1] "I am process 10943.\n"                                                     
+    #> [1] "I am process 9808.\n"                                                      
     #>                                                                                 
     #> $error                                                                          
     #> NULL                                                                            
@@ -364,16 +364,16 @@ procs$session
 
 
     #> [[1]]                                                                           
-    #> R SESSION, alive, busy, pid 10943.                                              
+    #> R SESSION, alive, busy, pid 9808.                                               
     #>                                                                                 
     #> [[2]]                                                                           
-    #> R SESSION, alive, busy, pid 10945.                                              
+    #> R SESSION, alive, busy, pid 9810.                                               
     #>                                                                                 
     #> [[3]]                                                                           
-    #> R SESSION, alive, busy, pid 10950.                                              
+    #> R SESSION, alive, busy, pid 9815.                                               
     #>                                                                                 
     #> [[4]]                                                                           
-    #> R SESSION, alive, busy, pid 10955.                                              
+    #> R SESSION, alive, busy, pid 9820.                                               
     #>                                                                                 
 
 Use [`processx::poll()`](http://processx.r-lib.org/reference/poll.md) to
@@ -396,11 +396,11 @@ pr
     #>                                                                                 
     #> [[3]]                                                                           
     #>   output    error  process                                                      
-    #> "silent" "silent"  "ready"                                                      
+    #> "silent" "silent" "silent"                                                      
     #>                                                                                 
     #> [[4]]                                                                           
     #>   output    error  process                                                      
-    #> "silent" "silent" "silent"                                                      
+    #> "silent" "silent"  "ready"                                                      
     #>                                                                                 
 
 Then you can use the `$read()` method to read out the result (or error,
@@ -417,15 +417,15 @@ for (i in seq_along(pr)) {
 ```
 
 
-    #> Process  3  is ready:                                                           
+    #> Process  4  is ready:                                                           
     #> $code                                                                           
     #> [1] 200                                                                         
     #>                                                                                 
     #> $message                                                                        
-    #> [1] "done callr-rs-result-2a942e678d78"                                         
+    #> [1] "done callr-rs-result-26262cb8fb6b"                                         
     #>                                                                                 
     #> $result                                                                         
-    #> I am process 10950.                                                             
+    #> I am process 9820.                                                              
     #>                                                                                 
     #> $stdout                                                                         
     #> [1] ""                                                                          
@@ -471,10 +471,10 @@ wait_for_sessions(procs$session)
     #> [1] 200                                                                         
     #>                                                                                 
     #> $message                                                                        
-    #> [1] "done callr-rs-result-2a94328770f5"                                         
+    #> [1] "done callr-rs-result-26261d1b9fe8"                                         
     #>                                                                                 
     #> $result                                                                         
-    #> I am process 10943.                                                             
+    #> I am process 9808.                                                              
     #>                                                                                 
     #> $stdout                                                                         
     #> [1] ""                                                                          
@@ -493,10 +493,10 @@ wait_for_sessions(procs$session)
     #> [1] 200                                                                         
     #>                                                                                 
     #> $message                                                                        
-    #> [1] "done callr-rs-result-2a942e4075e9"                                         
+    #> [1] "done callr-rs-result-26261b741dd4"                                         
     #>                                                                                 
     #> $result                                                                         
-    #> I am process 10945.                                                             
+    #> I am process 9810.                                                              
     #>                                                                                 
     #> $stdout                                                                         
     #> [1] ""                                                                          
@@ -511,17 +511,14 @@ wait_for_sessions(procs$session)
     #> [1] "callr_session_result"                                                      
     #>                                                                                 
     #> [[3]]                                                                           
-    #> NULL                                                                            
-    #>                                                                                 
-    #> [[4]]                                                                           
     #> $code                                                                           
     #> [1] 200                                                                         
     #>                                                                                 
     #> $message                                                                        
-    #> [1] "done callr-rs-result-2a941b5cb09d"                                         
+    #> [1] "done callr-rs-result-26264df843ba"                                         
     #>                                                                                 
     #> $result                                                                         
-    #> I am process 10955.                                                             
+    #> I am process 9815.                                                              
     #>                                                                                 
     #> $stdout                                                                         
     #> [1] ""                                                                          
@@ -534,6 +531,9 @@ wait_for_sessions(procs$session)
     #>                                                                                 
     #> attr(,"class")                                                                  
     #> [1] "callr_session_result"                                                      
+    #>                                                                                 
+    #> [[4]]                                                                           
+    #> NULL                                                                            
     #>                                                                                 
 
 Errors from a `$run()` are turned into errors in the main process:
@@ -591,7 +591,7 @@ rs$read()
     #> [1] 200                                                                         
     #>                                                                                 
     #> $message                                                                        
-    #> [1] "done callr-rs-result-2a942c42e838"                                         
+    #> [1] "done callr-rs-result-262628527786"                                         
     #>                                                                                 
     #> $result                                                                         
     #> NULL                                                                            

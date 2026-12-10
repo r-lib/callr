@@ -165,12 +165,12 @@ data.frame(
 ```
 
     #>                          name           parent
-    #> 1              r_session$read 5cff2248cb038bca
-    #> 2 r_session$initialize() wait 5cff2248cb038bca
-    #> 3              r_session$call 5cff2248cb038bca
-    #> 4              r_session$read 5cff2248cb038bca
+    #> 1              r_session$read 91c2c8c24f4a35d5
+    #> 2 r_session$initialize() wait 91c2c8c24f4a35d5
+    #> 3              r_session$call 91c2c8c24f4a35d5
+    #> 4              r_session$read 91c2c8c24f4a35d5
     #> 5            callr::r_session 0000000000000000
-    #> 6             r_session$close 5cff2248cb038bca
+    #> 6             r_session$close 91c2c8c24f4a35d5
 
 A subprocess error is recorded as an `exception` event:
 
@@ -195,7 +195,7 @@ out <- otelsdk::with_otel_record({
 out$value
 ```
 
-    #> [1] "00-0ec9d7d88d8266f215306a6fabeed936-37ae2c2d8624a3fe-03"
+    #> [1] "00-e5aa3b88b083079e9a35676cdcff0a48-4dec576fc5725433-03"
 
 ``` r
 
@@ -206,7 +206,7 @@ sprintf(
 )
 ```
 
-    #> [1] "00-0ec9d7d88d8266f215306a6fabeed936-37ae2c2d8624a3fe-01"
+    #> [1] "00-e5aa3b88b083079e9a35676cdcff0a48-4dec576fc5725433-01"
 
 The two strings match: the `TRACEPARENT` the subprocess sees encodes the
 trace and span IDs of the parent’s
