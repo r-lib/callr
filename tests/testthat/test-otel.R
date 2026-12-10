@@ -7,7 +7,9 @@ test_that("callr::r() produces a span when tracing is enabled", {
   expect_length(spans, 1L)
   expect_equal(spans[[1]]$name, "callr::r")
   expect_equal(spans[[1]]$instrumentation_scope$name, "org.r-lib.callr")
-  expect_equal(spans[[1]]$status, "ok")
+  # otel 0.3.0 no longer sets automatically ended spans to "ok"
+  expected_status <- if (packageVersion("otel") >= "0.3.0") "unset" else "ok"
+  expect_equal(spans[[1]]$status, expected_status)
 })
 
 test_that("callr::rscript() produces a span", {
