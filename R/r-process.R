@@ -44,7 +44,23 @@ r_process <- suppressMessages(R6::R6Class(
     #' don't need the result anymore. If you don't call this method
     #' explicitly, the temporary files will be deleted when the process
     #' object is garbage collected.
-    cleanup = function() {
+    #' @param close_connections Whether to close the process's pipe
+    #'   connections as well. Read any remaining output before setting
+    #'   this to `TRUE`.
+    cleanup = function(close_connections = FALSE) {
+      if (close_connections) {
+        if (self$has_input_connection()) {
+          close(self$get_input_connection())
+        }
+        if (self$has_output_connection()) {
+          close(self$get_output_connection())
+        }
+        if (self$has_error_connection()) {
+          close(self$get_error_connection())
+        }
+        if (self$has_poll_connection()) close(self$get_poll_connection())
+      }
+
       unlink(private$options$tmp_files, recursive = TRUE)
     },
 
