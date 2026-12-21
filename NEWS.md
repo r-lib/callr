@@ -1,5 +1,8 @@
 # callr (development version)
 
+* `r_process$cleanup(close_connections = TRUE)` can close the pipes of a
+  finished background R process (#320).
+
 # callr 3.8.0
 
 * `r()`, `rcmd()`, `rscript()` and `rscript_process` now accept

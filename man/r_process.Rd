@@ -141,7 +141,16 @@ explicitly, the temporary files will be deleted when the process
 object is garbage collected.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
-    \preformatted{r_process$cleanup()}
+    \preformatted{r_process$cleanup(close_connections = FALSE)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{close_connections}}{Whether to close the process's pipe
+connections as well. Read any remaining output before setting
+this to \code{TRUE}.}
+    }
     \if{html}{\out{</div>}}
   }
 }
