@@ -49,9 +49,15 @@ r_process <- suppressMessages(R6::R6Class(
     #'   this to `TRUE`.
     cleanup = function(close_connections = FALSE) {
       if (close_connections) {
-        if (self$has_input_connection()) close(self$get_input_connection())
-        if (self$has_output_connection()) close(self$get_output_connection())
-        if (self$has_error_connection()) close(self$get_error_connection())
+        if (self$has_input_connection()) {
+          close(self$get_input_connection())
+        }
+        if (self$has_output_connection()) {
+          close(self$get_output_connection())
+        }
+        if (self$has_error_connection()) {
+          close(self$get_error_connection())
+        }
         if (self$has_poll_connection()) close(self$get_poll_connection())
       }
 
