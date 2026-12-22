@@ -175,3 +175,33 @@ test_that("bg process cleans up temporary files", {
   expect_identical(out$result, "foobar")
   expect_identical(out$new, character())
 })
+
+test_that("R processes started by an Rscript script keep R_LIBS", {
+  # callr's startup profiles must not reach R processes that the script
+  # starts and reset .libPaths().
+  skip_on_cran()
+  lib <- tempfile("grandchild-lib")
+  dir.create(lib)
+  script <- tempfile(fileext = ".R")
+  out <- tempfile()
+  on.exit(unlink(c(lib, script, out), recursive = TRUE), add = TRUE)
+  code <- substitute(
+    {
+      Sys.setenv(R_LIBS = lib)
+      writeLines(
+        system2(
+          file.path(R.home("bin"), "Rscript"),
+          c("-e", shQuote("writeLines(normalizePath(.libPaths(), '/'))")),
+          stdout = TRUE
+        ),
+        out
+      )
+    },
+    list(lib = lib, out = out)
+  )
+  writeLines(deparse(code), script)
+
+  rscript(script, show = FALSE)
+
+  expect_true(normalizePath(lib, "/") %in% readLines(out))
+})

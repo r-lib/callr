@@ -64,6 +64,7 @@ rcmd <- function(
   ## This contains the context that we set up in steps
   options <- convert_and_check_my_args(as.list(environment()))
   options$extra <- list(...)
+  options$load_hook <- startup_files_hook()
 
   options <- setup_context(options)
   options <- setup_callbacks(options)
