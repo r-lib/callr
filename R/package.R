@@ -2,8 +2,7 @@
 dummy_r6 <- function() R6::R6Class
 
 clients <- NULL
-sofiles <- NULL
-env_file <- NULL
+client_dirs <- new.env(parent = emptyenv())
 
 ## We save this as an RDS, so it can be loaded quickly
 .onLoad <- function(libname, pkgname) {
@@ -12,16 +11,21 @@ env_file <- NULL
   # Register methods on load as hacky work-around for pak double registration
   registerS3method("format", "callr_status_error", format.callr_status_error)
   registerS3method("print", "callr_status_error", print.callr_status_error)
-  env_file <<- callr_tempfile("callr-env-")
   clients <<- asNamespace("processx")$client
-  sofiles <<- get_client_files()
-  client_env$`__callr_data__`$sofile <- sofiles
   client_env$`__callr_data__`$pxdir <- system.file(package = "processx")
 }
 
 prepare_client_files <- function() {
-  for (aa in names(client_env$`__callr_data__`$sofile)) {
-    fn <- client_env$`__callr_data__`$sofile[[aa]]
+  tmpdir <- normalizePath(callr_tempdir(), winslash = "/", mustWork = TRUE)
+  client_dir <- client_dirs[[tmpdir]]
+  if (is.null(client_dir)) {
+    client_dir <- tempfile("callr-", tmpdir = tmpdir)
+    client_dirs[[tmpdir]] <- client_dir
+  }
+  sofiles <- get_client_files(client_dir)
+  env_file <- file.path(client_dir, "env.rds")
+  for (aa in names(sofiles)) {
+    fn <- sofiles[[aa]]
     if (!file.exists(fn)) {
       dir.create(dirname(fn), recursive = TRUE)
       writeBin(clients[[aa]]$bytes, fn)
@@ -29,12 +33,13 @@ prepare_client_files <- function() {
   }
 
   if (!file.exists(env_file)) {
+    client_env$`__callr_data__`$sofile <- sofiles
     saveRDS(client_env, file = env_file, version = 2, compress = FALSE)
   }
-  invisible()
+  env_file
 }
 
-get_client_files <- function() {
+get_client_files <- function(client_dir) {
   archs <- ls(clients)
   vapply(
     archs,
@@ -44,8 +49,7 @@ get_client_files <- function() {
       # Filename must be `client.ext` so that `dyn.load()` can find
       # the init function
       file.path(
-        callr_tempdir(),
-        "callr",
+        client_dir,
         sub("arch-", "", aa), # Might be empty
         hash,
         paste0("client", .Platform$dynlib.ext)
@@ -56,9 +60,8 @@ get_client_files <- function() {
 }
 
 .onUnload <- function(libpath) {
-  unlink(
-    normalizePath(c(sofiles, env_file), mustWork = FALSE),
-    recursive = TRUE,
-    force = TRUE
-  )
+  paths <- unlist(as.list(client_dirs), use.names = FALSE)
+  if (length(paths)) {
+    unlink(paths, recursive = TRUE, force = TRUE)
+  }
 }

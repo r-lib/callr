@@ -42,6 +42,35 @@ test_that("r() works with CALLR_TMPDIR set", {
   expect_true(dir.exists(tmp))
 })
 
+test_that("client files follow changes to CALLR_TMPDIR", {
+  skip_if_not_installed("withr")
+  skip_in_covr()
+
+  first <- withr::local_tempdir()
+  second <- withr::local_tempdir()
+  client_path <- function() {
+    client <- as.environment("tools:callr")[["__callr_data__"]]$sofile
+    normalizePath(
+      client[[paste0("arch-", .Platform$r_arch)]],
+      winslash = "/",
+      mustWork = TRUE
+    )
+  }
+  first <- normalizePath(first, winslash = "/")
+  second <- normalizePath(second, winslash = "/")
+
+  path <- withr::with_envvar(c(CALLR_TMPDIR = first), callr::r(client_path))
+  expect_true(startsWith(path, paste0(first, "/")))
+  expect_true(startsWith(
+    withr::with_envvar(c(CALLR_TMPDIR = second), callr::r(client_path)),
+    paste0(second, "/")
+  ))
+  expect_identical(
+    withr::with_envvar(c(CALLR_TMPDIR = first), callr::r(client_path)),
+    path
+  )
+})
+
 test_that("is_complete_expression", {
   skip_if_not_installed("withr")
   do_tests <- function() {
