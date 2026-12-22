@@ -78,11 +78,12 @@ restore_env_hook <- function(vars) {
   )
 }
 
-# R CMD processes do not run common_hook(), so R processes that they start
-# (e.g. Rscript while R CMD build builds vignettes) would inherit callr's
-# startup files, whose profiles reset .libPaths() and drop any library the
-# command adds via R_LIBS. Restore the startup-file variables; keep R_LIBS*,
-# because R CMD build and check pass library paths to their children there.
+# R CMD and Rscript processes do not run common_hook(), so R processes that
+# they start (e.g. Rscript while R CMD build builds vignettes) would inherit
+# callr's startup files, whose profiles reset .libPaths() and drop any
+# library the parent adds via R_LIBS. Restore the startup-file variables;
+# keep R_LIBS*, because R CMD build and check pass library paths to their
+# children there.
 startup_files_hook <- function() {
   hook <- restore_env_hook(
     c("R_ENVIRON", "R_ENVIRON_USER", "R_PROFILE", "R_PROFILE_USER")

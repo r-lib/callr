@@ -1,9 +1,10 @@
 # callr (development version)
 
-* `rcmd()` and `rcmd_process` no longer leak callr's temporary startup
-  files to the R processes that the `R CMD` command starts. Their profiles
-  reset `.libPaths()`, so on Windows, vignettes built by `R CMD build` could
-  not load the package being built (r-lib/rcmdcheck#236).
+* `rcmd()`, `rcmd_process`, `rscript()` and `rscript_process` no longer
+  leak callr's temporary startup files to the R processes that the command
+  or script starts. Their profiles reset `.libPaths()`, so on Windows,
+  vignettes built by `R CMD build` could not load the package being built
+  (r-lib/rcmdcheck#236).
 
 # callr 3.8.0
 

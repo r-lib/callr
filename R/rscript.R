@@ -33,7 +33,7 @@ rscript <- function(
   color = TRUE,
   ...
 ) {
-  load_hook <- rscript_load_hook_color(color)
+  load_hook <- paste0(startup_files_hook(), rscript_load_hook_color(color))
 
   options <- convert_and_check_my_args(as.list(environment()))
   options$extra <- list(...)
@@ -122,7 +122,10 @@ rscript_process <- suppressMessages(R6::R6Class(
 ))
 
 rscript_init <- function(self, private, super, options) {
-  options$load_hook <- rscript_load_hook_color(options$color)
+  options$load_hook <- paste0(
+    startup_files_hook(),
+    rscript_load_hook_color(options$color)
+  )
   options <- convert_and_check_my_args(options)
   options <- setup_context(options)
   options <- setup_rscript_binary_and_args(options)
