@@ -1,4 +1,5 @@
 common_hook <- function() {
+  env_file <- prepare_client_files()
   substitute(
     {
       # This should not happen in a new R session, but just to be safe
@@ -70,7 +71,6 @@ common_hook <- function() {
 }
 
 default_load_hook <- function(user_hook = NULL) {
-  prepare_client_files()
   hook <- common_hook()
 
   if (!is.null(user_hook)) {
