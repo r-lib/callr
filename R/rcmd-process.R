@@ -44,6 +44,7 @@ rcmd_process <- suppressMessages(R6::R6Class(
 rcmdp_init <- function(self, private, super, options) {
   ## This contains the context that we set up in steps
   options <- convert_and_check_my_args(options)
+  options$load_hook <- startup_files_hook()
 
   options <- setup_context(options)
   options <- setup_rcmd_binary_and_args(options)

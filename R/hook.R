@@ -39,34 +39,55 @@ common_hook <- function() {
       options(error = function() invokeRestart("abort"))
       rm(list = c("data", "env", "has_otel"))
 
-      lapply(
-        c(
-          "R_ENVIRON",
-          "R_ENVIRON_USER",
-          "R_PROFILE",
-          "R_PROFILE_USER",
-          "R_LIBS",
-          "R_LIBS_USER",
-          "R_LIBS_SITE"
-        ),
-        function(var) {
-          bakvar <- paste0("CALLR_", var, "_BAK")
-          val <- Sys.getenv(bakvar, NA_character_)
-          if (!is.na(val)) {
-            do.call("Sys.setenv", structure(list(val), names = var))
-          } else {
-            Sys.unsetenv(var)
-          }
-          Sys.unsetenv(bakvar)
-        }
-      )
+      `__restore_env__`
 
       Sys.unsetenv("CALLR_CHILD_R_LIBS")
       Sys.unsetenv("CALLR_CHILD_R_LIBS_SITE")
       Sys.unsetenv("CALLR_CHILD_R_LIBS_USER")
     },
-    list("__envfile__" = env_file)
+    list(
+      "__envfile__" = env_file,
+      "__restore_env__" = restore_env_hook(c(
+        "R_ENVIRON",
+        "R_ENVIRON_USER",
+        "R_PROFILE",
+        "R_PROFILE_USER",
+        "R_LIBS",
+        "R_LIBS_USER",
+        "R_LIBS_SITE"
+      ))
+    )
   )
+}
+
+# Code that sets each of `vars` back to the value setup_context() saved in
+# CALLR_<var>_BAK, or unsets it if it was not set.
+restore_env_hook <- function(vars) {
+  substitute(
+    invisible(lapply(vars, function(var) {
+      bakvar <- paste0("CALLR_", var, "_BAK")
+      val <- Sys.getenv(bakvar, NA_character_)
+      if (!is.na(val)) {
+        do.call("Sys.setenv", structure(list(val), names = var))
+      } else {
+        Sys.unsetenv(var)
+      }
+      Sys.unsetenv(bakvar)
+    })),
+    list(vars = vars)
+  )
+}
+
+# R CMD processes do not run common_hook(), so R processes that they start
+# (e.g. Rscript while R CMD build builds vignettes) would inherit callr's
+# startup files, whose profiles reset .libPaths() and drop any library the
+# command adds via R_LIBS. Restore the startup-file variables; keep R_LIBS*,
+# because R CMD build and check pass library paths to their children there.
+startup_files_hook <- function() {
+  hook <- restore_env_hook(
+    c("R_ENVIRON", "R_ENVIRON_USER", "R_PROFILE", "R_PROFILE_USER")
+  )
+  paste0(deparse(hook), "\n")
 }
 
 default_load_hook <- function(user_hook = NULL) {

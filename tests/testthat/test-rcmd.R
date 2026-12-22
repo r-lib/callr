@@ -111,3 +111,40 @@ test_that("cleans up temp files", {
   expect_identical(out$result$status, 0L)
   expect_identical(out$new, character())
 })
+
+test_that("R processes started by an R CMD command keep R_LIBS", {
+  # R CMD build and check give R processes they start, e.g. while building
+  # vignettes, a temporary library via R_LIBS. callr's startup profiles
+  # must not reach those processes and reset .libPaths().
+  skip_on_cran()
+  lib <- tempfile("grandchild-lib")
+  dir.create(lib)
+  script <- tempfile(fileext = ".R")
+  out <- tempfile()
+  on.exit(unlink(c(lib, script, out), recursive = TRUE), add = TRUE)
+  code <- substitute(
+    {
+      Sys.setenv(R_LIBS = lib)
+      writeLines(
+        system2(
+          file.path(R.home("bin"), "Rscript"),
+          c("-e", shQuote("writeLines(normalizePath(.libPaths(), '/'))")),
+          stdout = TRUE
+        ),
+        out
+      )
+    },
+    list(lib = lib, out = out)
+  )
+  writeLines(deparse(code), script)
+
+  rcmd("BATCH", c(script, tempfile()))
+
+  expect_true(normalizePath(lib, "/") %in% readLines(out))
+})
+
+test_that("rcmd()'s startup code adds nothing to the output", {
+  skip_on_cran()
+  res <- rcmd("Rscript", c("-e", "cat('hello')"))
+  expect_equal(res$stdout, "hello")
+})

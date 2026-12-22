@@ -47,6 +47,7 @@ otelsdk
 packrat
 pkgdown
 processx
+rcmdcheck
 renv
 stderr
 stdout
